@@ -1,0 +1,11 @@
+.paper/
+.deps/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+runs/
+data/
+*.pt
+*.npz
+*.wav

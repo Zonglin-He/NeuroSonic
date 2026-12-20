@@ -1,0 +1,6 @@
+{
+  "dataset": "synthetic", "channels": 4, "eeg_rate": 200, "seconds": 1,
+  "eeg_patch": 4, "audio_rate": 16000, "audio_patch": 320,
+  "depth": 3, "width": 64, "heads": 4, "edge_blocks": 1,
+  "epochs": 3, "batch_size": 4, "lr": 0.001, "ema": 0.9, "steps": 100
+}

@@ -1,0 +1,8 @@
+{
+  "dataset": "cinebrain", "channels": 64, "eeg_rate": 1000, "seconds": 4,
+  "eeg_patch": 20, "audio_rate": 16000, "audio_patch": 320,
+  "depth": 16, "width": 1024, "heads": 16, "expansion": 4,
+  "dropout": 0.1, "edge_blocks": 4,
+  "epochs": 400, "batch_size": 32, "lr": 0.0001, "weight_decay": 0.01,
+  "ema": 0.9999, "steps": 100, "endpoint": "heun", "objective": "velocity"
+}

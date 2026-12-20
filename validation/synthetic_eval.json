@@ -1,0 +1,29 @@
+{
+  "dataset": "synthetic",
+  "objective": "velocity",
+  "test_subjects": [
+    "sim2"
+  ],
+  "clips": 8,
+  "seed": 42,
+  "steps": 100,
+  "endpoint": "heun",
+  "device": "cpu",
+  "batch_size": 4,
+  "weights": "ema",
+  "checkpoint": "runs/smoke/last.pt",
+  "fad_backend": "torchaudio-2.8-vggish",
+  "dnsmos_backend": "torchmetrics-p835",
+  "metrics": {
+    "LSD": 125.07126140594482,
+    "SC": 2.6719940304756165,
+    "seconds_per_clip": 0.31721029999971506,
+    "SIG": 1.194215374734435,
+    "reference_SIG": 1.7387960863455274,
+    "BAK": 1.1379719014323149,
+    "reference_BAK": 2.896421942916203,
+    "OVRL": 1.0622761238256957,
+    "reference_OVRL": 1.3605157586203198,
+    "FAD": 21.48405216187769
+  }
+}
