@@ -4,6 +4,13 @@
 
 已实现从配对数据到波形的训练、EMA 推理、跨受试者评估和表 3 的 x-loss 消融。完整架构用随机输入完成前向、反向检查，缩小配置用合成数据跑通训练和评测。没有在两个真实数据集上完成训练，仓库不含可用于语音重建的预训练权重。未复现 GAN、扩散、MeanFlow 对比方法。
 
+## 从哪里开始读代码
+
+1. **训练目标**　先看 [flow.py](neurosonic/flow.py) 的 `flow_loss`。它将干净波形 `x_clean` 和噪声 `epsilon` 混成 `z_t`，再用预测波形 `x_pred` 计算损失。表 3 的两种目标只在最后几行分开。
+2. **网络结构**　从 [model.py](neurosonic/model.py) 的 `NeuroSonic.forward` 往下读。EEG 和音频分别分块，拼接后一起做注意力，最后只解码音频部分。想看时间如何影响注意力和 MLP，读 `Block.forward`。
+3. **生成波形**　回到 [flow.py](neurosonic/flow.py)，按 `sample → heun_step → predict_velocity` 阅读。最后一步的特殊处理在 `heun_step` 中。
+4. **运行实验**　[train.py](neurosonic/train.py) 的 `train_epoch` 负责梯度累积、参数更新和 EMA。[checkpoints.py](neurosonic/checkpoints.py) 负责恢复训练状态或单独读取 EMA 权重。
+
 ## 1. 本地运行
 
 从项目根目录执行。基础环境只需要 Python、PyTorch、NumPy、SciPy、scikit-learn 和 pytest。建议 Python 3.11–3.13。GPU 应先装匹配驱动的 PyTorch。可选指标依赖单独安装。

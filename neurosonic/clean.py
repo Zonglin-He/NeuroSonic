@@ -3,8 +3,10 @@
 import argparse
 import warnings
 from pathlib import Path
+
 import numpy as np
-from .prepare import filter_eeg, eav_mat
+
+from .data import eav_mat, filter_eeg
 
 
 def subtract_template(eeg, starts, length):
